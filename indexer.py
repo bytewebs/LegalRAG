@@ -3,7 +3,6 @@ from modules.embedder import Embedder
 from modules.vector_store import VectorStore
 
 def index_documents():
-    """Index all PDFs in the data directory"""
     print("Starting document indexing...")
     
     pdf_loader = PDFLoader()

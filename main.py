@@ -5,7 +5,6 @@ from ui.interface import ChatInterface
 from indexer import index_documents
 
 def main():
-    """Main application entry point"""
     print("=" * 60)
     print("Tax & Budget RAG Chatbot - Starting...")
     print("=" * 60)

@@ -14,7 +14,6 @@ class RAGEngine:
         self.chat_history = []
         
     def query(self, user_query: str) -> Tuple[str, List[str]]:
-        """Process a user query and return response with sources"""
         
         query_embedding = self.embedder.embed_query(user_query)
         
@@ -48,9 +47,7 @@ class RAGEngine:
         return response, sources
     
     def log_feedback(self, query: str, response: str, feedback: str, sources: List[str]):
-        """Log user feedback"""
         self.logger.log_feedback(query, response, feedback, sources)
     
     def reset_chat_history(self):
-        """Reset chat history for new conversation"""
         self.chat_history = []

@@ -9,11 +9,9 @@ class Embedder:
         print("Embedding model loaded successfully")
         
     def embed_texts(self, texts: List[str]) -> List[List[float]]:
-        """Generate embeddings for a list of texts"""
         embeddings = self.model.encode(texts, show_progress_bar=True)
         return embeddings.tolist()
     
     def embed_query(self, query: str) -> List[float]:
-        """Generate embedding for a single query"""
         embedding = self.model.encode([query])[0]
         return embedding.tolist()

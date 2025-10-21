@@ -8,7 +8,6 @@ class PDFLoader:
         self.pdf_dir = pdf_dir
         
     def load_pdfs(self) -> List[Dict[str, str]]:
-        """Load all PDFs from the directory and extract text"""
         documents = []
         
         if not os.path.exists(self.pdf_dir):
@@ -48,7 +47,6 @@ class PDFLoader:
     
     def chunk_text(self, text: str, chunk_size: int = Config.CHUNK_SIZE, 
                    overlap: int = Config.CHUNK_OVERLAP) -> List[str]:
-        """Split text into overlapping chunks"""
         chunks = []
         start = 0
         text_length = len(text)
@@ -65,7 +63,6 @@ class PDFLoader:
         return chunks
     
     def process_documents(self) -> List[Dict[str, str]]:
-        """Load PDFs and chunk them"""
         documents = self.load_pdfs()
         chunked_docs = []
         

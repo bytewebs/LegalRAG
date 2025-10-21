@@ -16,7 +16,6 @@ class ChatLogger:
         self._initialize_log_files()
     
     def _initialize_log_files(self):
-        """Initialize CSV files with headers if they don't exist"""
         if not os.path.exists(self.chat_log_file):
             with open(self.chat_log_file, 'w', newline='', encoding='utf-8') as f:
                 writer = csv.writer(f)
@@ -28,7 +27,6 @@ class ChatLogger:
                 writer.writerow(['timestamp', 'query', 'response', 'feedback', 'sources'])
     
     def log_chat(self, query: str, response: str, sources: List[str]):
-        """Log a chat interaction"""
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         sources_str = '; '.join(sources)
         
@@ -37,7 +35,6 @@ class ChatLogger:
             writer.writerow([timestamp, query, response, sources_str])
     
     def log_feedback(self, query: str, response: str, feedback: str, sources: List[str]):
-        """Log user feedback"""
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         sources_str = '; '.join(sources)
         

@@ -20,7 +20,6 @@ class VectorStore:
         self.collection = None
         
     def create_collection(self):
-        """Create or get collection"""
         try:
             self.collection = self.client.get_collection(name=self.collection_name)
             print(f"Loaded existing collection: {self.collection_name}")
@@ -32,7 +31,6 @@ class VectorStore:
             print(f"Created new collection: {self.collection_name}")
     
     def add_documents(self, documents: List[Dict[str, str]], embeddings: List[List[float]]):
-        """Add documents with embeddings to the collection"""
         if not self.collection:
             self.create_collection()
         
@@ -51,7 +49,6 @@ class VectorStore:
         print(f"Added {len(documents)} documents to vector store")
     
     def query(self, query_embedding: List[float], top_k: int = Config.TOP_K_RESULTS) -> Dict:
-        """Query the vector store"""
         if not self.collection:
             self.create_collection()
         
@@ -63,7 +60,6 @@ class VectorStore:
         return results
     
     def collection_exists(self) -> bool:
-        """Check if collection exists and has documents"""
         try:
             collection = self.client.get_collection(name=self.collection_name)
             count = collection.count()
