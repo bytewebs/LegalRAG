@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  rag_chatbot:
+    build: .
+    container_name: rag_chatbot
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    restart: unless-stopped
