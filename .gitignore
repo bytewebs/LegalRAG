@@ -48,4 +48,9 @@ logs/*.log
 Thumbs.db
 
 # Docker
-*.log
+*.log*.bin
+*.gguf
+*.onnx
+*.pt
+*.safetensors
+models/
